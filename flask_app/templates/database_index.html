@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATABASE INFORMATION</title>
+    <!-- Bootstrap CSS link -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333333; /* Darker text color */
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .page-title {
+            margin-top: 40px;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            color: #005fc5cc;
+            text-align: center;
+        }
+        .table-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        .table-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #343a40;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        .table {
+            width: 100%;
+            margin-bottom: 0;
+            background-color: #ffffff;
+            border-radius: 8px;
+        }
+        .table th,
+        .table td {
+            padding: 12px;
+            vertical-align: middle;
+            border-top: 1px solid #dee2e6;
+        }
+        .table thead th {
+            background-color: #007bff;
+            color: #ffffff;
+            border-color: #007bff;
+        }
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(0, 123, 255, 0.1); /* Light blue background for odd rows */
+        }
+        .table-hover tbody tr:hover {
+            background-color: rgba(0, 123, 255, 0.05); /* Lighter blue background on hover */
+        }
+        .download-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 20px;
+            color: #007bff;
+            text-decoration: none;
+            border: 1px solid #007bff;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .download-link:hover {
+            background-color: #007bff;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .alert-info {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="page-title">DATABASE INFORMATION</h1>
+
+        {% if tables %}
+            {% for table in tables %}
+                <div class="table-container">
+                    <h2 class="table-title">{{ table.table_name }}</h2>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                            <thead class="thead-light">
+                                <tr>
+                                    {% for column in table.columns %}
+                                        <th>{{ column.column_name }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in table.data %}
+                                    <tr>
+                                        {% for column in table.columns %}
+                                            <td>{{ row[column.column_name] }}</td>
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Download CSV link -->
+                    <a href="{{ url_for('download_csv', database_name=database_name, table_name=table.table_name) }}" class="download-link">Download CSV ({{ table.table_name }})</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info" role="alert">
+                No table information available.
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
